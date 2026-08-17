@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cobalt Men — Kleidung mit Haltung</title>
+<meta name="description" content="Konzept-Neugestaltung: Herrenmode-Manufaktur mit zeitlosen Schnitten, ehrlichen Stoffen und Maßanfertigung.">
+<style>
+  :root{
+    --paper:#F1ECE0;
+    --paper-deep:#E4DCC8;
+    --ink:#1E2128;
+    --ink-soft:#5A5D63;
+    --cobalt:#1C4A93;
+    --cobalt-deep:#0B2450;
+    --cobalt-bright:#3E6FC2;
+    --brass:#8C6B37;
+    --brass-soft:#B99B5F;
+    --line:rgba(30,33,40,0.14);
+    --band-bg:#0B2450;
+    --band-text:#EFE9DA;
+    --shadow: 0 18px 40px -22px rgba(11,36,80,0.35);
+    --font-display:'Iowan Old Style','Palatino Linotype',Palatino,'URW Palladio L',Georgia,serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#14171D;
+      --paper-deep:#1B1F27;
+      --ink:#ECE7D9;
+      --ink-soft:#A7A79C;
+      --cobalt:#6E9DE8;
+      --cobalt-deep:#0B2450;
+      --cobalt-bright:#8FB4EE;
+      --brass:#D2AD73;
+      --brass-soft:#8C6B37;
+      --line:rgba(236,231,217,0.16);
+      --band-bg:#080A0E;
+      --band-text:#ECE7D9;
+      --shadow: 0 18px 40px -20px rgba(0,0,0,0.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14171D;
+    --paper-deep:#1B1F27;
+    --ink:#ECE7D9;
+    --ink-soft:#A7A79C;
+    --cobalt:#6E9DE8;
+    --cobalt-deep:#0B2450;
+    --cobalt-bright:#8FB4EE;
+    --brass:#D2AD73;
+    --brass-soft:#8C6B37;
+    --line:rgba(236,231,217,0.16);
+    --band-bg:#080A0E;
+    --band-text:#ECE7D9;
+    --shadow: 0 18px 40px -20px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:1.0625rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;color:var(--ink);}
+  p{margin:0;}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem);}
+  :focus-visible{outline:2px solid var(--cobalt-bright);outline-offset:3px;}
+
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:600;
+  }
+
+  /* ---------- top bar ---------- */
+  .marquee-bar{
+    background:var(--cobalt-deep);
+    color:var(--band-text);
+    text-align:center;
+    font-size:0.8rem;
+    letter-spacing:0.03em;
+    padding:0.55rem 1rem;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.25rem,4vw,3rem);
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-size:1.35rem;
+    letter-spacing:0.06em;
+    text-decoration:none;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .logo span{color:var(--cobalt);}
+  .site-header nav{display:flex;gap:2rem;}
+  .site-header nav a{
+    text-decoration:none;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:0.2rem;
+  }
+  .site-header nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--cobalt);
+    transition:right 0.25s ease;
+  }
+  .site-header nav a:hover{color:var(--ink);}
+  .site-header nav a:hover::after{right:0;}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:0.5rem 0.7rem;cursor:pointer;}
+  .nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+    content:"";display:block;width:20px;height:2px;background:var(--ink);position:relative;
+  }
+  .nav-toggle span::before{position:absolute;top:-6px;width:20px;height:2px;background:var(--ink);}
+  .nav-toggle span::after{position:absolute;top:6px;width:20px;height:2px;background:var(--ink);}
+
+  @media (max-width:840px){
+    .site-header nav{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;
+      transition:max-height 0.3s ease;
+    }
+    .site-header nav.open{max-height:24rem;}
+    .site-header nav a{padding:1rem clamp(1.25rem,4vw,3rem);border-top:1px solid var(--line);}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.85rem 1.6rem;
+    font-size:0.92rem;letter-spacing:0.02em;
+    text-decoration:none;border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .btn-primary{background:var(--cobalt);color:var(--paper);}
+  .btn-primary:hover{background:var(--cobalt-deep);color:#fff;transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.1fr 0.9fr;
+    align-items:center;gap:clamp(2rem,5vw,4rem);
+    padding:clamp(3rem,8vw,6rem) clamp(1.25rem,4vw,3rem) clamp(3rem,6vw,5rem);
+    max-width:1180px;margin:0 auto;
+  }
+  .hero h1{font-size:clamp(2.75rem,2rem + 3vw,4.75rem);line-height:1.03;letter-spacing:-0.01em;}
+  .hero .lead{margin-top:1.4rem;max-width:38ch;font-size:1.2rem;color:var(--ink-soft);}
+  .hero-actions{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;}
+  .hero-copy .eyebrow{margin-bottom:1rem;display:block;}
+
+  .hero-visual{
+    position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;
+    background:
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 20px),
+      linear-gradient(160deg, var(--cobalt) 0%, var(--cobalt-deep) 100%);
+    box-shadow:var(--shadow);
+  }
+  .hero-visual svg{position:absolute;inset:0;width:100%;height:100%;}
+
+  /* ---------- section shell ---------- */
+  section{padding:clamp(3rem,7vw,5.5rem) 0;}
+  .section-head{max-width:1180px;margin:0 auto clamp(2rem,4vw,3rem);padding-inline:clamp(1.25rem,4vw,3rem);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem);}
+  .section-head p{color:var(--ink-soft);max-width:34ch;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- categories bento ---------- */
+  .categories{background:var(--paper-deep);}
+  .bento{
+    max-width:1180px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem);
+    display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,190px);gap:1rem;
+  }
+  .cat{
+    position:relative;border-radius:3px;overflow:hidden;color:#fff;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:1.3rem;
+    text-decoration:none;
+  }
+  .cat h3{color:#fff;font-size:1.25rem;}
+  .cat p{color:rgba(255,255,255,0.82);font-size:0.85rem;margin-top:0.3rem;}
+  .cat::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 55%);}
+  .cat > *{position:relative;z-index:1;}
+  .cat-suits{grid-column:1/3;grid-row:1/3;
+    background-color:var(--cobalt-deep);
+    background-image:repeating-linear-gradient(100deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 16px);
+  }
+  .cat-shirts{grid-column:3/5;grid-row:1/2;
+    background-color:#3E5E86;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 10px);
+  }
+  .cat-casual{grid-column:3/4;grid-row:2/3;
+    background-color:var(--brass);
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,.18) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(255,255,255,.18) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(255,255,255,.18) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(255,255,255,.18) 25%, transparent 25%);
+    background-size:22px 22px;
+    background-position:0 0, 0 0, -11px -11px, 11px 11px;
+  }
+  .cat-accessories{grid-column:4/5;grid-row:2/3;
+    background-color:#20232B;
+    background-image:radial-gradient(rgba(255,255,255,0.4) 1.4px, transparent 1.6px);
+    background-size:14px 14px;
+  }
+  @media (max-width:900px){
+    .bento{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,170px);}
+    .cat-suits{grid-column:1/3;grid-row:1/2;}
+    .cat-shirts{grid-column:1/2;grid-row:2/3;}
+    .cat-casual{grid-column:2/3;grid-row:2/3;}
+    .cat-accessories{grid-column:1/3;grid-row:3/4;}
+  }
+
+  /* ---------- products ---------- */
+  .product-grid{
+    max-width:1180px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+  }
+  .product-card{
+    background:var(--paper-deep);
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;
+  }
+  .product-media{
+    position:relative;aspect-ratio:3/4;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--paper);
+  }
+  .product-media svg{width:58%;height:58%;color:var(--cobalt);}
+  .tag{
+    position:absolute;top:0.9rem;right:-0.4rem;
+    background:var(--brass);color:#fff;
+    font-size:0.78rem;font-weight:600;
+    padding:0.35rem 0.8rem 0.35rem 0.6rem;
+    border-radius:2px 0 0 2px;
+    display:flex;align-items:center;gap:0.4rem;
+  }
+  .tag .hole{width:6px;height:6px;border-radius:50%;background:var(--paper);}
+  .product-info{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:0.3rem;flex:1;}
+  .product-info .material{font-size:0.82rem;color:var(--ink-soft);}
+  .product-info h3{font-size:1.05rem;margin-top:0.2rem;}
+  .price-row{margin-top:auto;padding-top:0.8rem;display:flex;justify-content:space-between;align-items:baseline;
+    border-top:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  .price{font-family:var(--font-display);font-size:1.2rem;color:var(--cobalt);}
+  .product-info a{font-size:0.85rem;text-decoration:none;color:var(--ink-soft);}
+  .product-info a:hover{color:var(--cobalt);}
+
+  @media (max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.product-grid{grid-template-columns:1fr;}}
+
+  /* ---------- craft band ---------- */
+  .craft{background:var(--band-bg);color:var(--band-text);}
+  .craft .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .craft h2{color:var(--band-text);font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem);}
+  .craft p.body{margin-top:1.2rem;color:rgba(239,233,218,0.78);max-width:42ch;}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;margin:0;padding:0;}
+  .stats div{border-top:1px solid rgba(239,233,218,0.22);padding-top:0.8rem;}
+  .stats dt{font-family:var(--font-display);font-size:2.1rem;color:var(--cobalt-bright);font-variant-numeric:tabular-nums;}
+  .stats dd{margin:0.2rem 0 0;font-size:0.88rem;color:rgba(239,233,218,0.72);}
+  @media (max-width:800px){.craft .wrap{grid-template-columns:1fr;}}
+
+  /* ---------- bespoke ---------- */
+  .bespoke .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:3rem;align-items:center;}
+  .steps{list-style:none;margin:1.8rem 0 2.2rem;padding:0;display:flex;flex-direction:column;gap:0;}
+  .steps li{display:flex;align-items:baseline;gap:1.1rem;padding:1rem 0;border-top:1px solid var(--line);}
+  .steps li:last-child{border-bottom:1px solid var(--line);}
+  .steps span{font-family:var(--font-display);color:var(--cobalt);font-size:1.3rem;min-width:1.6rem;font-variant-numeric:tabular-nums;}
+  .bespoke-visual{
+    aspect-ratio:1/1;border-radius:3px;
+    background-color:var(--paper-deep);
+    background-image:radial-gradient(circle at 30% 30%, rgba(28,74,147,0.14), transparent 60%);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .bespoke-visual svg{width:55%;height:55%;color:var(--cobalt);}
+  @media (max-width:800px){.bespoke .wrap{grid-template-columns:1fr;}.bespoke-visual{order:-1;}}
+
+  /* ---------- voices ---------- */
+  .voices .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+  blockquote{margin:0;padding:0;font-family:var(--font-display);font-size:1.15rem;line-height:1.5;color:var(--ink);}
+  blockquote::before{content:"\201E";color:var(--brass);font-size:1.6rem;}
+  figcaption{margin-top:1rem;font-size:0.85rem;color:var(--ink-soft);}
+  figure{margin:0;}
+  @media (max-width:800px){.voices .wrap{grid-template-columns:1fr;gap:2.6rem;}}
+
+  /* ---------- newsletter ---------- */
+  .newsletter{background:var(--paper-deep);}
+  .newsletter .wrap{max-width:640px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;}
+  .newsletter form{display:flex;gap:0.6rem;width:100%;max-width:420px;flex-wrap:wrap;justify-content:center;margin-top:0.6rem;}
+  .newsletter input[type=email]{
+    flex:1;min-width:220px;padding:0.85rem 1rem;border:1px solid var(--line);border-radius:2px;
+    background:var(--paper);color:var(--ink);font-size:0.95rem;
+  }
+  .newsletter .note{font-size:0.78rem;color:var(--ink-soft);}
+  .newsletter .status{font-size:0.85rem;color:var(--cobalt);min-height:1.2em;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:3.5rem 0 1.5rem;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;}
+  .foot-grid h4{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:0.9rem;font-weight:600;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;}
+  .foot-grid a{text-decoration:none;color:var(--ink-soft);font-size:0.92rem;}
+  .foot-grid a:hover{color:var(--cobalt);}
+  .foot-brand p{color:var(--ink-soft);font-size:0.92rem;max-width:32ch;margin-top:0.6rem;}
+  .social{display:flex;gap:0.8rem;margin-top:1.1rem;}
+  .social a{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .social svg{width:16px;height:16px;color:var(--ink-soft);}
+  .foot-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    border-top:1px solid var(--line);padding-top:1.5rem;font-size:0.8rem;color:var(--ink-soft);
+  }
+  .foot-bottom ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;}
+  .foot-bottom a{text-decoration:none;color:var(--ink-soft);}
+  .foot-bottom a:hover{color:var(--cobalt);}
+  @media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<div class="marquee-bar">Versandkostenfrei ab 150&nbsp;€ · Maßanfertigung auf Anfrage · 14 Tage Rückgaberecht</div>
+
+<header class="site-header" id="top">
+  <a class="logo" href="#top">COBALT<span>MEN</span></a>
+  <nav id="siteNav">
+    <a href="#kategorien">Kategorien</a>
+    <a href="#stuecke">Kollektion</a>
+    <a href="#handwerk">Handwerk</a>
+    <a href="#massanfertigung">Maßanfertigung</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">
+    <span></span>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Herrenmode · Manufaktur</span>
+      <h1>Kleidung,<br>die Haltung zeigt.</h1>
+      <p class="lead">Zeitlose Schnitte, ehrliche Stoffe und Handwerk aus Süddeutschland — für Männer, die Understatement mit Anspruch verbinden.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#stuecke">Kollektion entdecken</a>
+        <a class="btn btn-ghost" href="#massanfertigung">Termin vereinbaren</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 500" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M200 70 L165 95 L120 110 L95 260 L130 270 L140 230 L140 430 L185 440 L195 250 L205 250 L215 440 L260 430 L260 270 L295 260 L270 110 L225 95 Z"/>
+        <path d="M165 95 L185 150 L200 130 L215 150 L235 95"/>
+        <line x1="200" y1="130" x2="200" y2="240"/>
+        <circle cx="200" cy="175" r="2.2" fill="rgba(255,255,255,0.9)"/>
+        <circle cx="200" cy="200" r="2.2" fill="rgba(255,255,255,0.9)"/>
+        <circle cx="200" cy="225" r="2.2" fill="rgba(255,255,255,0.9)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="kategorien" class="categories">
+    <div class="section-head">
+      <h2>Kategorien</h2>
+      <p>Vier Wege, sich anzuziehen — vom Zweireiher bis zum Manschettenknopf.</p>
+    </div>
+    <div class="bento">
+      <a class="cat cat-suits" href="#stuecke"><h3>Anzüge &amp; Sakkos</h3><p>Zweireiher, Einreiher und Sakkos aus Biella-Wolle.</p></a>
+      <a class="cat cat-shirts" href="#stuecke"><h3>Hemden</h3><p>Oxford, Popeline und Leinen — von Kobaltblau bis Kreide.</p></a>
+      <a class="cat cat-casual" href="#stuecke"><h3>Freizeit</h3><p>Strick, Chinos und Overshirts für Tage ohne Anzug.</p></a>
+      <a class="cat cat-accessories" href="#stuecke"><h3>Accessoires</h3><p>Krawatten, Gürtel, Manschettenknöpfe.</p></a>
+    </div>
+  </section>
+
+  <section id="stuecke" class="products">
+    <div class="section-head">
+      <h2>Ausgewählte Stücke</h2>
+      <p>Vier Teile aus der aktuellen Kollektion — klein aufgelegt, lange getragen.</p>
+    </div>
+    <div class="product-grid">
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="tag"><span class="hole"></span>689&nbsp;€</span>
+          <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 12 L38 22 L22 28 L18 78 L30 81 L33 68 L33 108 L48 111 L51 70 L53 70 L56 111 L71 108 L71 68 L74 81 L86 78 L82 28 L66 22 Z"/>
+            <path d="M38 22 L45 40 L50 33 L55 40 L62 22"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="material">Sakko · 100% Merinowolle, Biella</span>
+          <h3>Der Kobalt Zweireiher</h3>
+          <div class="price-row"><span class="price">689&nbsp;€</span><a href="#kontakt">Details →</a></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="tag"><span class="hole"></span>129&nbsp;€</span>
+          <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 14 L30 24 L22 40 L34 46 L38 34 L38 104 L62 104 L62 34 L66 46 L78 40 L70 24 Z"/>
+            <path d="M40 24 L50 36 L60 24"/>
+            <circle cx="50" cy="60" r="1.8" fill="currentColor"/>
+            <circle cx="50" cy="76" r="1.8" fill="currentColor"/>
+            <circle cx="50" cy="92" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="material">Hemd · Oxford-Baumwolle</span>
+          <h3>Signature Oxford</h3>
+          <div class="price-row"><span class="price">129&nbsp;€</span><a href="#kontakt">Details →</a></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="tag"><span class="hole"></span>89&nbsp;€</span>
+          <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M42 14 L58 14 L54 34 L64 100 L50 112 L36 100 L46 34 Z"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="material">Krawatte · Handgerollte Seide, Como</span>
+          <h3>Manufaktur-Krawatte No. 7</h3>
+          <div class="price-row"><span class="price">89&nbsp;€</span><a href="#kontakt">Details →</a></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="tag"><span class="hole"></span>249&nbsp;€</span>
+          <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 20 L62 20 L62 66 L82 86 L82 98 L20 98 L20 84 L38 66 Z"/>
+            <line x1="38" y1="34" x2="58" y2="34"/>
+            <line x1="38" y1="46" x2="58" y2="46"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="material">Chelsea Boot · Vollnarbenleder, Pirmasens</span>
+          <h3>Chelsea Boot No. 2</h3>
+          <div class="price-row"><span class="price">249&nbsp;€</span><a href="#kontakt">Details →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="handwerk" class="craft">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="color:var(--cobalt-bright)">Handwerk</span>
+        <h2 style="margin-top:0.6rem;">Was ein Anzug von der Stange nicht kann.</h2>
+        <p class="body">Jedes Sakko wird von einer Person genäht, nicht von einem Fließband. Wir verzichten auf Fusionierware und setzen auf eingehaltene Rosshaar-Einlagen — das kostet Stunden, aber der Anzug behält seine Form, auch nach zehn Jahren.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>14&nbsp;Std.</dt><dd>Handarbeit pro Sakko</dd></div>
+        <div><dt>3</dt><dd>Anproben bei Maßanfertigung</dd></div>
+        <div><dt>40</dt><dd>Stück pro limitierter Kollektion</dd></div>
+        <div><dt>200+</dt><dd>Tuche zur Auswahl</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="massanfertigung" class="bespoke">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Maßanfertigung</span>
+        <h2 style="margin-top:0.6rem;">Ihr Anzug. Ihre Maße.</h2>
+        <ol class="steps">
+          <li><span>1</span>Beratung — Stil, Anlass, Budget.</li>
+          <li><span>2</span>Stoffwahl — über 200 Tuche.</li>
+          <li><span>3</span>Anprobe — dreimal, bis der Sitz stimmt.</li>
+          <li><span>4</span>Abholung — bereit für Sie, nicht von der Stange.</li>
+        </ol>
+        <a class="btn btn-primary" href="#kontakt">Termin anfragen</a>
+      </div>
+      <div class="bespoke-visual" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="60" cy="60" r="46" stroke-dasharray="2 6"/>
+          <path d="M60 20 L60 100 M20 60 L100 60" stroke-dasharray="1 5"/>
+          <path d="M40 40 L80 40 L80 80 L40 80 Z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices">
+    <div class="wrap">
+      <figure>
+        <blockquote>Der beste Anzug, den ich je getragen habe. Der Schnitt sitzt, als wäre er über Nacht gewachsen.</blockquote>
+        <figcaption>— Julian, Hamburg</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Stoffqualität und Verarbeitung sind auf einem Niveau, das ich sonst nur von italienischen Labels kenne.</blockquote>
+        <figcaption>— Markus, Köln</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Die Beratung zur Maßanfertigung war ehrlich, nicht verkäuferisch. Genau das hat mich überzeugt.</blockquote>
+        <figcaption>— Tobias, Stuttgart</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="wrap">
+      <span class="eyebrow">Newsletter</span>
+      <h2>10% auf Ihre erste Bestellung</h2>
+      <form id="newsletterForm">
+        <input type="email" required placeholder="ihre@email.de" aria-label="E-Mail-Adresse">
+        <button class="btn btn-primary" type="submit">Anmelden</button>
+      </form>
+      <p class="status" id="newsletterStatus" role="status"></p>
+      <p class="note">Kein Spam. Abmeldung jederzeit möglich.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">COBALT<span>MEN</span></a>
+        <p>Herrenmode mit Charakter — entworfen und gefertigt in Deutschland.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 17c1.5-4 1-8 3-9 2 1 1.5 4.5 0 6 1.5 0.5 3-0.5 3-2.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#kategorien">Anzüge</a></li>
+          <li><a href="#kategorien">Hemden</a></li>
+          <li><a href="#kategorien">Freizeit</a></li>
+          <li><a href="#kategorien">Accessoires</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#">Versand &amp; Rückgabe</a></li>
+          <li><a href="#">Größentabelle</a></li>
+          <li><a href="#massanfertigung">Maßanfertigung</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="mailto:hallo@cobalt-men.de">hallo@cobalt-men.de</a></li>
+          <li>Mo–Fr, 9–18 Uhr</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cobalt Men — Konzept-Neugestaltung</span>
+      <ul>
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">AGB</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ siteNav.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); });
+  });
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var form = document.getElementById('newsletterForm');
+  var status = document.getElementById('newsletterStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.textContent = 'Danke — bitte bestätigen Sie Ihre E-Mail-Adresse.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
